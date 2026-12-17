@@ -1,5 +1,6 @@
 -- Titan Panel's top bar with the Socialite button, hovered so its tooltip is open.
 local Helpers = require("helpers")
+local Setup = require("proof.setup")
 local Mock = Helpers.Mock
 
 local GUILD = {
@@ -48,10 +49,14 @@ local function Hover(options)
 		Mock.SetBattleNet(BATTLE_NET)
 	end
 	Mock.FireEvent("GUILD_ROSTER_UPDATE")
-	button:RunScript("OnEnter")
+	-- The cursor rests on the button, so the tooltip's auto-hide keeps it open.
+	local x, y = button:GetCenter()
+	local scale = button:GetEffectiveScale()
+	Mock.MoveCursor(x * scale, y * scale)
 	assert(ns.tooltip:IsShown(), "Socialite's tooltip did not open")
 	assert(#Mock.messages == 0, "client chat: " .. tostring(Mock.messages[1] and Mock.messages[1][1]))
 	if options.check then options.check(ns) end
+	Setup.CheckTitanSkin()
 	return UIParent
 end
 
