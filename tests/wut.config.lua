@@ -1,6 +1,10 @@
 return {
 	specs = { "tests/spec/" },
 	path = { "./tests/?.lua" },
+	proof = {
+		setup = "tests/proof/setup.lua",
+		scenarios = { "tests/proof/scenarios.lua" },
+	},
 	-- Titan Panel 9.3.4 (Interface 16001), the WoWInterface archive build.
 	-- It ships only as release zips, so it is pinned by URL and sha256.
 	addons = {
